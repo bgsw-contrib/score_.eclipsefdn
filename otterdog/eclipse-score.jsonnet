@@ -555,6 +555,17 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newScoreRepo('eclipse-score-website', category = "website") {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/preview.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "pull_request",
+          ],
+        },
+      ],
       allow_rebase_merge: true,
       dependabot_security_updates_enabled: false,
       has_projects: true,
@@ -600,6 +611,19 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newDependableElementRepo('lifecycle') {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/on-pr-target.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "merge_group",
+            "push",
+            "workflow_call",
+          ],
+        },
+      ],
       description: "Repository for the lifecycle feature",
       code_scanning_default_setup_enabled: false,
 
@@ -631,6 +655,19 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newScoreRepo('score-crates') {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/docs.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "push",
+            "merge_group",
+            "release",
+          ],
+        },
+      ],
       allow_merge_commit: true,
       allow_update_branch: false,
       // TODO: re-enable after some code has been added to the repository
@@ -652,6 +689,19 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newDependableElementRepo('persistency') {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/build_qnx.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "merge_group",
+            "workflow_call",
+            "workflow_dispatch",
+          ],
+        },
+      ],
       aliases: [
         "inc_mw_per",
       ],
@@ -712,6 +762,19 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newScoreRepo('process_description', pages = true, category = "general") {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/docs.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "push",
+            "release",
+            "merge_group",
+          ],
+        },
+      ],
       description: "Score project process description",
 
       // Deviations from standard newScoreRepo settings:
@@ -913,6 +976,16 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newInfrastructureTeamRepo('tools', pages = true) {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/label_pr.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+          ],
+        },
+      ],
       description: "Home of score-tools, the new pypi based tools approach",
       code_scanning_default_setup_enabled: true,
 
@@ -932,6 +1005,22 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newDependableElementRepo('baselibs') {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/build_qnx.yml",
+            ".github/workflows/coverage_report_qnx.yml",
+            ".github/workflows/label_pr.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "push",
+            "merge_group",
+            "workflow_call",
+            "workflow_dispatch",
+          ],
+        },
+      ],
       description: "base libraries including common functionality",
       code_scanning_default_setup_enabled: false,
 
@@ -972,6 +1061,22 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newDependableElementRepo('communication') {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/build_and_test_qnx.yml",
+            ".github/workflows/review_checklists_trigger.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "push",
+            "merge_group",
+            "workflow_call",
+            "pull_request_review_comment",
+            "pull_request_review",
+          ],
+        },
+      ],
       description: "Repository for the score::mw::com (with multiple bindings including LoLa), score::memory::shared, and score::message_passing",
       code_scanning_default_setup_enabled: false,
 
@@ -1121,6 +1226,19 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newInfrastructureTeamRepo('toolchains_rust', subcategory = "toolchains") {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/qnx_qemu_smoke.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "push",
+            "merge_group",
+            "workflow_dispatch",
+          ],
+        },
+      ],
       description: "Rust toolchains",
       code_scanning_default_setup_enabled: true,
     },
@@ -1133,6 +1251,16 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newInfrastructureTeamRepo('module_template', pages = true) {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/on-pr_target.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+          ],
+        },
+      ],
       description: "C++ & Rust Bazel Template Repository",
       code_scanning_default_setup_enabled: true,
 
@@ -1143,11 +1271,31 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newInfrastructureTeamRepo('cicd-actions', subcategory = "automation") {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/label_pr.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+          ],
+        },
+      ],
       description: "Reusable GitHub Actions for CI/CD automation",
       code_scanning_default_setup_enabled: true,
     },
 
     newInfrastructureTeamRepo('cicd-workflows', subcategory = "automation") {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/label_pr.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+          ],
+        },
+      ],
       description: "Reusable GitHub Workflows for CI/CD automation",
       code_scanning_default_setup_enabled: true,
     },
@@ -1165,6 +1313,20 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newInfrastructureTeamRepo('coverage_tool', pages = true, subcategory = "tooling") {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/tests-qnx.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "pull_request",
+            "push",
+            "merge_group",
+            "workflow_dispatch",
+          ],
+        },
+      ],
       description: "LLVM source-based code coverage pipeline for Eclipse S-CORE (Bazel module score_coverage)",
       code_scanning_default_setup_enabled: true,
 
@@ -1284,6 +1446,16 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newInfrastructureTeamRepo('devcontainer', subcategory = "tooling") {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/pr-title-semantic.yaml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+          ],
+        },
+      ],
       description: "Common DevContainer for Eclipse S-CORE",
       code_scanning_default_setup_enabled: true,
 
@@ -1328,14 +1500,52 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newDependableElementRepo('feo') {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/docs.yml",
+            ".github/workflows/license_check.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "push",
+            "merge_group",
+            "release",
+          ],
+        },
+      ],
       description: "Repository for the Fixed Order Execution (FEO) framework",
     },
 
     newDependableElementRepo('inc_daal', subcategory = "incubation") {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/docs.yml",
+            ".github/workflows/license_check.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "push",
+            "merge_group",
+          ],
+        },
+      ],
       description: "Incubation repository for DAAL module",
     },
 
     newInfrastructureTeamRepo('os_autosd') {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/license_check.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "merge_group",
+          ],
+        },
+      ],
       description: 'Repository for the AutoSD Platform and associated Tooling',
       code_scanning_default_setup_enabled: true,
 
@@ -1348,6 +1558,17 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newScoreRepo('bazel-tools-python') {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/license_check.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "merge_group",
+          ],
+        },
+      ],
       description: "Repository for python static code checker",
     }
     + { template_repository: "eclipse-score/module_template",
@@ -1366,6 +1587,23 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newDependableElementRepo('logging') {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/build_qnx8.yml",
+            ".github/workflows/coverage_report_qnx.yml",
+            ".github/workflows/integration_tests.yml",
+            ".github/workflows/license_check.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "merge_group",
+            "push",
+            "workflow_dispatch",
+            "workflow_call",
+          ],
+        },
+      ],
       description: "Repository for logging daemon",
 
       # Deviations from standard dependable element repository settings:
@@ -1407,6 +1645,20 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newDependableElementRepo('inc_someip_gateway', subcategory = "incubation") {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/ci_pull_request_target.yml",
+            ".github/workflows/pr-title-semantic.yaml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "merge_group",
+            "workflow_dispatch",
+            "workflow_call",
+          ],
+        },
+      ],
       description: "Incubation repository for SOME/IP gateway feature",
       delete_branch_on_merge: true,
       squash_merge_commit_title: "PR_TITLE",
@@ -1431,6 +1683,18 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newDependableElementRepo('diagnostics') {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/license_check.yml",
+            ".github/workflows/on-pr_target.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "merge_group",
+          ],
+        },
+      ],
       aliases: [
         "inc_diagnostics",
       ],
@@ -1456,6 +1720,20 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newDependableElementRepo('crypto') {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/license_check.yml",
+            ".github/workflows/test_qnx.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "merge_group",
+            "push",
+            "workflow_call",
+          ],
+        },
+      ],
       aliases: [
         "inc_security_crypto",
       ],
@@ -1463,6 +1741,16 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newDependableElementRepo('ai_platform') {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/on-pr_target.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+          ],
+        },
+      ],
       aliases: [
         "inc_ai_platform",
       ],
@@ -1471,10 +1759,37 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newScoreRepo('openssl') {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/build_qnx.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "push",
+            "merge_group",
+            "workflow_call",
+            "workflow_dispatch",
+          ],
+        },
+      ],
       description: "Bazelification of OpenSSL for S-CORE",
     },
 
     newDependableElementRepo('kyron') {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/build_qnx8.yml",
+            ".github/workflows/license_check.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "merge_group",
+            "workflow_call",
+          ],
+        },
+      ],
       description: "Safe async runtime for Rust",
 
       # Deviations from standard dependable element repository settings:
@@ -1496,6 +1811,19 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newDependableElementRepo('time') {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/build-qnx.yml",
+            ".github/workflows/license-check.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "merge_group",
+            "workflow_call",
+          ],
+        },
+      ],
       aliases: [
         "inc_time",
       ],
@@ -1539,6 +1867,22 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     },
 
     newDependableElementRepo('config_management') {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/build_qnx.yml",
+            ".github/workflows/docs.yml",
+            ".github/workflows/license_check.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+            "push",
+            "merge_group",
+            "workflow_call",
+            "workflow_dispatch",
+          ],
+        },
+      ],
       description: "Repository for config management",
 
       # Deviations from standard dependable element repository settings:
