@@ -504,6 +504,9 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
     orgs.newOrgSecret('REPO_TOKEN_PASSWORD') {
       value: "vault:automotive.score/repo.eclipse.org/token-password",
     },
+    orgs.newOrgSecret('COPILOT_TOKEN') {
+      value: "pass:bots/automotive.score/github.com/copilot-token",
+    },
   ],
   _repositories+:: [
     newInfrastructureTeamRepo('.github', pages = true) {
