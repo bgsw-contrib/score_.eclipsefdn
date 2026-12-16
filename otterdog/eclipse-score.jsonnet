@@ -106,6 +106,7 @@ local active_languages = {
   "score_cpp_policies": ['actions', 'c-cpp'],
   "score_rust_policies": ['actions'],
   "scrample": ['actions', 'c-cpp', 'go'],
+  "system_monitoring": ['actions', 'c-cpp'],
   "testing_tools": ['actions', 'c-cpp', 'python'],
   "time": ['actions', 'c-cpp', 'python'],
   "toolchains_gcc": ['actions', 'c-cpp'],
@@ -187,6 +188,7 @@ local qnx_enabled_repos = [
     "reference_integration",
     "rules_imagefs",
     "scrample",
+    "system_monitoring",
     "time",
     "toolchains_qnx",
     "toolchains_rust",
@@ -1936,6 +1938,44 @@ orgs.newOrg('automotive.score', 'eclipse-score') {
           ],
           allows_force_pushes: false,
           requires_linear_history: true,
+        },
+      ],
+    },
+
+    newDependableElementRepo('system_monitoring') {
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/on-pr_target.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+          ],
+        },
+      ],
+      description: "System resource monitoring with configurable alerts and fault reporting",
+
+      # Deviations from standard dependable element repository settings:
+      allow_merge_commit: true,
+      allow_update_branch: true,
+      allow_rebase_merge: true,
+
+      # The queue validates the combined result instead of requiring manual rebases.
+      branch_protection_rules: [],
+      rulesets: [
+        orgs.newRepoRuleset('main') {
+          include_refs+: [
+            "refs/heads/main"
+          ],
+          required_pull_request+: default_review_rule,
+          allows_force_pushes: false,
+          required_status_checks+: {
+            status_checks+: [],
+          },
+          required_merge_queue: orgs.newMergeQueue() {
+            merge_method: "MERGE",
+            status_check_timeout: 60,
+          },
         },
       ],
     },
